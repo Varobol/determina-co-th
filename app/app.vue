@@ -1,4 +1,6 @@
 <script setup lang="ts">
+const route = useRoute()
+
 useHead({
   meta: [
     { name: 'viewport', content: 'width=device-width, initial-scale=1' }
@@ -19,13 +21,17 @@ useSeoMeta({
 </script>
 
 <template>
-  <AppHeader />
+  <NuxtPage v-if="route.meta.standalone" />
 
-  <UMain>
-    <NuxtPage />
-  </UMain>
+  <template v-else>
+    <AppHeader />
 
-  <AppFooter />
+    <UMain>
+      <NuxtPage />
+    </UMain>
+
+    <AppFooter />
+  </template>
 
   <UNotifications />
 </template>
